@@ -16,30 +16,30 @@ Ghi **trước** khi chạy `scripts/pp_sweep.py`, rồi commit và push ngay (l
 
 | Cấu hình | Xóa | Thêm | Sửa | Chi phí |
 |---|---:|---:|---:|---:|
-| Gốc | | | | |
-| `best_config.json` | | | | |
+| Gốc | 78 | 2 | 9 | 29.9 |
+| `best_config.json` | 17 | 5 | 6 | 13.1 |
 
-- Tham số đã đổi trong `best_config.json`: ...
-- Kết quả leave-one-out (dán các dòng `scripts/pp_sweep.py` in ra): ...
-- Cấu hình có ổn định trên từng frame không? Vì sao tôi vẫn chọn (hoặc không chọn) nó: ...
+- Tham số đã đổi trong `best_config.json`: `score_thr` tăng từ `0.1` lên `0.5`; `min_points` giữ ở `0`. So với cấu hình gốc, chi phí sweep giảm từ `29.9` xuống `13.1` (xóa 78 -> 17, thêm 2 -> 5, sửa 9 -> 6).
+- Kết quả leave-one-out (dán các dòng `scripts/pp_sweep.py` in ra): s02f26: cấu hình chọn `{'score_thr': '0.5', 'min_points': '0'}` → `3.1` (tốt nhất có thể `2.7`); s03f51: cấu hình chọn `{'score_thr': '0.5', 'min_points': '0'}` → `4.9` (tốt nhất có thể `4.9`); s05f29: cấu hình chọn `{'score_thr': '0.5', 'min_points': '0'}` → `5.1` (tốt nhất có thể `5.1`).
+- Cấu hình có ổn định trên từng frame không? Vì sao tôi vẫn chọn (hoặc không chọn) nó: Cấu hình ổn định trên hai frame, đạt mức tốt nhất. Trên s02f26, chi phí `3.1` cao hơn mức tốt nhất `2.7`. Tôi chọn `score_thr=0.5` vì có chi phí tổng thấp nhất trong sweep. Ba giá trị `min_points` 0, 5 và 10 cho cùng chi phí ở ngưỡng này; giữ `min_points=0` để tránh loại box thật chỉ vì có ít điểm.
 
 ## 3. Trước/sau (bước 8)
 
-![so sánh](../../d14_<ID>/compare/<frame>.jpg)
+![so sánh](../../d14_151/compare/s03f51.jpg)
 
-- `scripts/pp_compare.py` báo giảm (hoặc tăng) ...% công sửa trên tập A.
-- Dự đoán ở mục 1 đúng hay sai? Giải thích bằng số box xóa/thêm/sửa: ...
+- `scripts/pp_compare.py` báo giảm 56% công sửa trên tập A.
+- Dự đoán ở mục 1 đúng một phần: đúng số box thừa nhiều hơn box sót khi phải xóa 78 box nhưng chỉ thêm 2. Với cấu hình đã chọn, số box xóa giảm xuống 17, còn số box thêm tăng lên 5 và số box sửa giảm từ 9 xuống 6. Tuy nhiên, không nằm trong `min_points=5`, cấu hình tốt nhất giữ `min_points=0` và các giá trị 0, 5, 10 cho cùng kết quả tại `score_thr=0.5`. Mức giảm chủ yếu đi cùng việc tăng `score_thr` lên 0.5.
 
 ## 4. Tập B
 
-Số đo từ `scripts/pp_prelabel.py --frames d14_<ID>/frames_B.txt --config d14_<ID>/best_config.json --gt d14_<ID>/ref_B.json`:
+Số đo từ `scripts/pp_prelabel.py --frames d14_151/frames_B.txt --config d14_151/best_config.json --gt d14_151/ref_B.json`:
 
 | Xóa | Thêm | Sửa | Chi phí |
 |---:|---:|---:|---:|
-| | | | |
+| 35 | 28 | 45 | 61.0 |
 
-- Loại box tốn công sửa nhất ở tập B: ...
+- Loại box tốn công sửa nhất ở tập B: Car, chi phí ước tính 34.3 (21 xóa, 7 thêm, 42 sửa); chủ yếu là do chỉnh các box `car`.
 
 ## 5. Giới hạn
 
-- Nêu ít nhất 2 giới hạn (ví dụ: chỉ 3 frame tune; model KITTI không có Truck/Bus; chi phí là công thức, chưa phải thời gian sửa thật): ...
+- Tuning chỉ 3 frame nên cấu hình có thể overfit và không đại diện được toàn bộ dữ liệu. Model được huấn luyện trên KITTI không có lớp Truck/Bus, nên việc phân lớp hai loại xe này dựa vào luật kích thước.
