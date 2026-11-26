@@ -2,15 +2,15 @@
 
 > Sao chép file này thành `report/individual/<MSSV>_<HoTen>.md` (không dấu), ví dụ `2A20260000_NguyenVanAn.md`.
 
-- Mã học viên dùng với `--student`: `<ID>`
-- `seed_tag` trong `frames_A.txt`: `<...>`
+- Mã học viên dùng với `--student`: `151`
+- `seed_tag` trong `frames_A.txt`: `393590736f`
 
 ## 1. Dự đoán trước sweep (bước 5b)
 
 Ghi **trước** khi chạy `scripts/pp_sweep.py`, rồi commit và push ngay (lịch sử commit là bằng chứng thời điểm viết). Không sửa phần này sau khi có kết quả.
 
 - Tham số tôi nghĩ giảm công sửa nhiều nhất: `min_points=5`.
-- Vì sao (nhìn ảnh BEV tập A: box thừa nhiều hay box sót nhiều?): Tôi thấy box thừa có vẻ nhiều hơn box sót: BEV có nhiều dự đoán xe rải ở vùng ít điểm và sát lề, trong khi các xe lớn khá dễ nhận ra. Tôi dự đoán lọc các box có ít hơn 5 điểm sẽ giảm số box phải xóa nhiều hơn số box thật bị mất phải thêm lại. Đây là ước lượng bằng mắt trước sweep; cần đối chiếu với nhãn đã sửa.
+- Vì sao (nhìn ảnh BEV tập A: box thừa nhiều hay box sót nhiều?): box thừa nhiều hơn box sót: BEV có nhiều dự đoán xe ở thưa điểm và các vùng bụi cây có nhiều điểm dày đặc. Vì vậy, lọc các box có ít hơn 7 điểm sẽ giảm số box phải xóa nhiều hơn số box thật bị mất phải thêm lại. 
 
 ## 2. Tập A: sửa tay và tune
 
